@@ -45,19 +45,19 @@ Legacy versions of MyPyTutor have their own built-in user account system, with a
 
 # Server Interface
 
-Once the user is logged in, the MyPyTutor server will generate responses according to the `action` field of GET/POST requests. The following actions are supported:
-
-* `userinfo`, which responds with details about the currently logged-in user.
+The MyPyTutor server will generate responses according to the `action` field of GET/POST requests. The following actions are supported:
 * `get_tut_zip_file`, which responds with the URL of the ZIP file containing tutorials.
 * `get_mpt34`, which responds with the URL of the ZIP file containing the current version of the MyPyTutor client, compiled into Python 3.4.
 * `get_version`, which responds with the version number of the most recent MyPyTutor client.
+
+The following actions require the user to be authenticated:
+* `userinfo`, which responds with details about the currently logged-in user.
 * `upload`, which is used to upload their code for online storage.
 * `download`, which is used to download previously uploaded code.
 * `submit`, which is used to submit a problem which the client has marked as correct.
 * `show`, which responds with information about the student's submissions (on-time/late/unsolved).
 
-A number of administrator actions are also supported, which require a higher level of authentication:
-
+A number of administrator actions are also supported. Users with administrator privileges are specified by a whitelist:
 * `match`, which gives a list of users whose details contain a given string.
 * `unset_late`, which overrides a user's late submission flag.
 * `results`, which gives a list of user results.
