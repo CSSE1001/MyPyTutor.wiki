@@ -42,3 +42,23 @@ Users can log out by selecting the appropriate menu item. The following exchange
 ## Non-UQ Users
 
 Legacy versions of MyPyTutor have their own built-in user account system, with an independent username/password storage. People wishing to use MyPyTutor outside The University of Queensland's EAIT faculty should either adapt MyPyTutor to their own authentication systems, or adapt this legacy account system.
+
+# Server Interface
+
+Once the user is logged in, the MyPyTutor server will generate responses according to the `action` field of GET/POST requests. The following actions are supported:
+
+* `userinfo`, which responds with details about the currently logged-in user.
+* `get_tut_zip_file`, which responds with the URL of the ZIP file containing tutorials.
+* `get_mpt34`, which responds with the URL of the ZIP file containing the current version of the MyPyTutor client, compiled into Python 3.4.
+* `get_version`, which responds with the version number of the most recent MyPyTutor client.
+* `upload`, which is used to upload their code for online storage.
+* `download`, which is used to download previously uploaded code.
+* `submit`, which is used to submit a problem which the client has marked as correct.
+* `show`, which responds with information about the student's submissions (on-time/late/unsolved).
+
+A number of administrator actions are also supported, which require a higher level of authentication:
+
+* `match`, which gives a list of users whose details contain a given string.
+* `unset_late`, which overrides a user's late submission flag.
+* `results`, which gives a list of user results.
+* `get_user_subs`, which gives a list of submissions for a given user.
