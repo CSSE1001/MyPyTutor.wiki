@@ -47,20 +47,20 @@ Legacy versions of MyPyTutor have their own built-in user account system, with a
 
 The MyPyTutor server will generate responses according to the `action` field of GET/POST requests. The request will either succeed, with response text preceded by `mypytutor>>>`, or fail, with response text preceded by `mypytutor_error>>>`.
 
-The following actions are supported:
-* `get_tut_zip_file`, which responds with the URL of the ZIP file containing tutorials.
-* `get_mpt34`, which responds with the URL of the ZIP file containing the current version of the MyPyTutor client, compiled into Python 3.4.
-* `get_version`, which responds with the version number of the most recent MyPyTutor client.
+The following actions are supported, with extra required fields in parentheses:
+* `get_tut_zip_file()`, which responds with the URL of the ZIP file containing tutorials.
+* `get_mpt34()`, which responds with the URL of the ZIP file containing the current version of the MyPyTutor client, compiled into Python 3.4.
+* `get_version()`, which responds with the version number of the most recent MyPyTutor client.
 
 The following actions require the user to be authenticated:
-* `userinfo`, which responds with details about the currently logged-in user.
-* `upload`, which is used to upload their code for online storage.
-* `download`, which is used to download previously uploaded code.
-* `submit`, which is used to submit a problem which the client has marked as correct.
-* `show`, which responds with information about the student's submissions (on-time/late/unsolved).
+* `userinfo()`, which responds with details about the currently logged-in user.
+* `upload(code, problem_name)`, which is used to upload the user's code for online storage. (Errors if > 2kB of text is given.)
+* `download(problem_name)`, which is used to download previously uploaded code. (Errors if there is no code saved for that problem)
+* `submit(tut_id, tut_id_crypt, tut_check_num, code)`, which is used to submit a problem which the client has marked as correct. (Errors if already submitted; tutorial isn't listed on the server; or `tut_id` doesn't match `tut_id_crypt`.)
+* `show()`, which responds with information about the student's submissions (on-time/late/unsolved).
 
 A number of administrator actions are also supported. Administrators are specified by a whitelist on the server.
-* `match`, which gives a list of users whose details contain a given string.
-* `unset_late`, which overrides a user's late submission flag.
-* `results`, which gives a list of user results.
-* `get_user_subs`, which gives a list of submissions for a given user.
+* `match(match)`, which gives a list of users whose details contain a given string.
+* `unset_late(the_user, problem)`, which overrides a user's late submission flag. (Errors if user hasn't submitted or wasn't marked late.)
+* `results()`, which gives a list of results for all users.
+* `get_user_subs(the_user)`, which gives a list of submissions for a given user. (Errors if the user has no information.)
