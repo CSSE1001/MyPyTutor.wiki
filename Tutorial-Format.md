@@ -13,7 +13,7 @@ A valid .tut directory must contain the following files:
 * `config.py`
   * defines configuration information for the tutorial
   * `SHORT_DESCRIPTION`: a one-line explanation of the task, shown prominently on the UI
-  * `STUDENT_FUNCTION`: the name of the function the student must write; if no function is required, use `None`
+  * `WRAP_STUDENT_CODE`: `True` if the student is not writing a function; can be omitted otherwise
   * `HINTS`: a list of hints (as strings)
   * `TIMEOUT`: the maximum time to permit to run all tests and perform static analysis on the tutorial (optional)
 * `description.html`
@@ -37,3 +37,5 @@ A valid .tut directory must contain the following files:
     * student code may be executed by calling `self.run_student_code`
       * `input_text` may be used to prove a string as stdin
       * `*args` and `**kwargs` will be passed directly to the student's function
+
+For a further explanation of how to add tutorial problems, see #15.
