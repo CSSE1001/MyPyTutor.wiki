@@ -13,9 +13,9 @@ Problems are due at 5pm on the Monday of the given weeks.
 * If Statements 1
   - input an integer, print its absolute value using an if statement (enforced by static checker).
 * If Statements 2
-  - input a string (guaranteed to be a single lowercase letter), print `"{} is a vowel"` or `"{} is a consonant"` as appropriate.
+  - input a string (guaranteed to be a single lowercase letter), print `"vowel"` or `"consonant"` as appropriate.
 * If Statements 3
-  - input an integer `n`, print one of the strings `"{n} is positive"`, `"{n} is negative"`, `"{n} is zero"`.
+  - input an integer `n`, print one of the strings `"positive"`, `"negative"`, `"zero"`.
 * While Statements
   - input an integer `n`, print the sum of integers from `0` up to but not including `n`.
 * While using If
